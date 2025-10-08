@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html th:lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Personal Data Generator</title>
+    <link rel="stylesheet" type="text/css" href="../static/stylesheets/styles.css" th:href="@{/stylesheets/styles.css}">
+</head>
+<body>
+<main layout:fragment="content">
+    <div id="container">
+        <h1>Personal Data Generator</h1>
+
+        <form action="MainPage" method="post">
+            <div class="form-group">
+                <label for="numOfEntries">Number Of Entries</label>
+                <input type="number" id="numOfEntries" name="NumOfEntries" required min="1" max="100">
+            </div>
+
+            <div class="form-group">
+                <label for="language">Language</label>
+                <input type="text" id="language" name="Language" placeholder="English, Spanish, French, German, Italian, Russian, Chinese, Japanese, Polish, Portuguese" required>
+            </div>
+
+            <div class="form-group">
+                <label>Additional Fields</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="gender" name="additionalFields" value="gender">
+                    <label for="gender">Gender</label><br>
+
+                    <input type="checkbox" id="address" name="additionalFields" value="address">
+                    <label for="address">Address</label><br>
+
+                    <input type="checkbox" id="university" name="additionalFields" value="university">
+                    <label for="university">University</label><br>
+
+                    <input type="checkbox" id="country" name="additionalFields" value="country">
+                    <label for="country">Country</label><br>
+
+                    <input type="checkbox" id="job" name="additionalFields" value="job">
+                    <label for="job">Job</label><br>
+
+                    <input type="checkbox" id="phone" name="additionalFields" value="phone">
+                    <label for="phone">Phone Number</label><br>
+
+                    <input type="checkbox" id="company" name="additionalFields" value="company">
+                    <label for="company">Company</label><br>
+
+                    <input type="checkbox" id="email" name="additionalFields" value="email">
+                    <label for="email">Email</label>
+                </div>
+            </div>
+
+            <button type="submit">Generate</button>
+        </form>
+
+        <!-- Error Message -->
+        <div th:if="${error}" class="error-message" th:text="${error}"></div>
+
+        <!-- Results Table -->
+        <div th:if="${data != null}" class="results-container">
+            <h2>Generated Data</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th th:each="header : ${data.localizedHeaders.values()}" th:text="${header}"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="person : ${data.persons}">
+                    <td th:text="${person.firstName}"></td>
+                    <td th:text="${person.lastName}"></td>
+                    <td th:text="${person.birthDate}"></td>
+                    <td th:if="${data.additionalFields.contains('gender')}" th:text="${person.gender}"></td>
+                    <td th:if="${data.additionalFields.contains('address')}" th:text="${person.address}"></td>
+                    <td th:if="${data.additionalFields.contains('university')}" th:text="${person.university}"></td>
+                    <td th:if="${data.additionalFields.contains('country')}" th:text="${person.country}"></td>
+                    <td th:if="${data.additionalFields.contains('job')}" th:text="${person.job}"></td>
+                    <td th:if="${data.additionalFields.contains('phone')}" th:text="${person.phoneNumber}"></td>
+                    <td th:if="${data.additionalFields.contains('company')}" th:text="${person.company}"></td>
+                    <td th:if="${data.additionalFields.contains('email')}" th:text="${person.email}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="myHead">
+    <meta charset="UTF-8">
+    <title th:text="${title}">Page</title>
+    <link rel="stylesheet" type="text/css" href="../static/stylesheets/styles.css" th:href="@{/stylesheets/styles.css}">
+</head>
+<body>
+<header th:fragment="myHeader">
+    <img class="logo" src="../static/images/logo.png" th:src="@{/images/logo.png}" alt="PJ logo">
+</header>
+<footer th:fragment="myFooter">
+    TPO @ PJAIT &copy; 2025
+</footer>
+</body>
+</html>
