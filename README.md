@@ -48,7 +48,7 @@ Users can select a language and specific data fields through a simple web form t
 ## Preview
 
 ![MultilingualPersonalDataGenerator Screenshot](assets/MultilingualPersonalDataGenerator.png)
-![DataGenerator_Output Screenshot](assets/DataGenerator_Output.png)
+![DataGenerator_Output Screenshot](assets/DataGenrator_Output.png)
 
 ##  Installation Instructions
 1. **Clone the repository**
