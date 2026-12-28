@@ -2,7 +2,7 @@
 
 **SpringMultilingualPersonalDataGenerator** is a Java Spring Boot web application that generates realistic personal data — such as names, emails, addresses, and phone numbers — in **10 different languages**, using Thymeleaf for the web interface.
 
-The project utilizes the [`Faker`](https://github.com/DiUS/java-faker) library for multilingual data generation.  
+The project uses the [`Datafaker`](https://github.com/datafaker-net/datafaker) library for multilingual data generation.  
 Users can select a language and specific data fields through a simple web form to instantly view localized fake personal data.
 
 ## Table of Contents
@@ -23,11 +23,11 @@ Users can select a language and specific data fields through a simple web form t
 ---
 
 ## Technologies Used
-- **Java 17+**
+- **Java 21**
 - **Spring Boot(MVC)**
 - **Thymeleaf**
-- **[java-faker](https://github.com/DiUS/java-faker)** (GitHub Faker library)
-- **Gradel**
+- **[Datafaker](https://github.com/datafaker-net/datafaker)**
+- **Gradle**
 
 ---
 
@@ -53,8 +53,8 @@ Users can select a language and specific data fields through a simple web form t
 ##  Installation Instructions
 1. **Clone the repository**
 ```bash
-git clone https://github.com/shehabeldin-mohamed/MultlingualPersonalDataGenerator.git
-cd MultlintualPersonalDataGenerator
+git clone https://github.com/shehabeldin-mohamed/spring-multilingual-personal-data-generator.git
+cd spring-multilingual-personal-data-generator
 ```
 2. Run the application.  
 3. Open the web interface at: http://localhost:8080/MainPage
